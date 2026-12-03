@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نقطة حياة | الاستثمار في الري الحديث وسياسات المياه في مصر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       1. المتغيرات والأساسيات (Design Tokens & Reset)
+       ========================================================================== */
+    :root {
+      --nile-blue: #0b4f6c;
+      --nile-blue-dark: #07384d;
+      --nile-blue-light: #e6f2f7;
+      --agri-green: #1b6b43;
+      --agri-green-light: #eaf5ef;
+      --sand-warm: #f7f4ed;
+      --sand-border: #e5dec9;
+      --gold-accent: #c88a2b;
+      --surface-white: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --danger-soft: #fef2f2;
+      --danger-text: #991b1b;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --shadow-sm: 0 2px 8px rgba(11, 79, 108, 0.06);
+      --shadow-md: 0 8px 24px rgba(11, 79, 108, 0.1);
+      --transition: all 0.25s ease;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--sand-warm);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* إمكانية الوصول: حالات التركيز الواضحة */
+    :focus-visible {
+      outline: 3px solid var(--gold-accent);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 3rem;
+    }
+
+    .section-badge {
+      display: inline-block;
+      background-color: var(--nile-blue-light);
+      color: var(--nile-blue);
+      font-weight: 700;
+      font-size: 0.875rem;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      font-weight: 800;
+      color: var(--nile-blue-dark);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       2. شريط التنقل العلوي (Header & Nav)
+       ========================================================================== */
+    .site-header {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--sand-border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--nile-blue-dark);
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--nile-blue), var(--agri-green));
+      color: #fff;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.2rem;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 1.75rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: var(--transition);
+      padding: 0.35rem 0;
+      border-bottom: 2px solid transparent;
+    }
+
+    .nav-links a:hover {
+      color: var(--nile-blue);
+      border-bottom-color: var(--nile-blue);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--sand-border);
+      border-radius: 8px;
+      padding: 0.5rem 0.75rem;
+      font-size: 1.25rem;
+      color: var(--nile-blue-dark);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       3. القسم الرئيسي (Hero Section)
+       ========================================================================== */
+    .hero {
+      background: linear-gradient(135deg, var(--nile-blue-dark) 0%, var(--nile-blue) 55%, var(--agri-green) 100%);
+      color: #ffffff;
+      padding: 5rem 0 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-desc {
+      font-size: 1.12rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 2rem;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.75rem;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background-color: var(--gold-accent);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(200, 138, 43, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: #b07720;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.22);
+    }
+
+    .hero-stats {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #fde68a;
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ==========================================================================
+       4. حاسبة الجدوى والعائد على الاستثمار (ROI Calculator)
+       ========================================================================== */
+    .calculator-section {
+      background-color: var(--surface-white);
+    }
+
+    .calc-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      background: var(--sand-warm);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.35rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .form-group label {
+      font-weight: 700;
+      color: var(--nile-blue-dark);
+      font-size: 0.98rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+      background-color: var(--surface-white);
+      color: var(--text-main);
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--nile-blue);
+      box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.12);
+      outline: none;
+    }
+
+    .calc-results {
+      background: var(--surface-white);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      border: 1px solid var(--sand-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .result-box {
+      background: var(--nile-blue-light);
+      padding: 1.1rem;
+      border-radius: 10px;
+      border-right: 4px solid var(--nile-blue);
+    }
+
+    .result-box.green {
+      background: var(--agri-green-light);
+      border-right-color: var(--agri-green);
+    }
+
+    .result-box.gold {
+      background: #fef8ec;
+      border-right-color: var(--gold-accent);
+    }
+
+    .result-title {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .result-number {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--nile-blue-dark);
+    }
+
+    .progress-wrapper {
+      background: #f1f5f9;
+      padding: 1rem 1.25rem;
+      border-radius: 10px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background-color: #cbd5e1;
+      border-radius: 50px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, var(--agri-green), var(--nile-blue));
+      border-radius: 50px;
+      transition: width 0.45s ease;
+    }
+
+    .calc-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       5. مقارنة نظم الري (Interactive Comparison Tabs)
+       ========================================================================== */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      background-color: var(--surface-white);
+      border: 1px solid var(--sand-border);
+      color: var(--text-main);
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .tab-btn:hover {
+      border-color: var(--nile-blue);
+      color: var(--nile-blue);
+    }
+
+    .tab-btn.active {
+      background-color: var(--nile-blue);
+      color: #ffffff;
+      border-color: var(--nile-blue);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab-panel {
+      display: none;
+      background: var(--surface-white);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      border: 1px solid var(--sand-border);
+      box-shadow: var(--shadow-sm);
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .system-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .spec-item {
+      background: var(--sand-warm);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .spec-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .spec-val {
+      font-weight: 800;
+      color: var(--nile-blue-dark);
+      font-size: 1.05rem;
+    }
+
+    /* ==========================================================================
+       6. سياسات المياه والحوكمة (Policy & Governance)
+       ========================================================================== */
+    .policy-section {
+      background-color: var(--surface-white);
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .pillar-card {
+      background: var(--sand-warm);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 1.75rem 1.5rem;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-icon {
+      font-size: 2rem;
+      margin-bottom: 0.85rem;
+      display: inline-block;
+    }
+
+    .pillar-card h3 {
+      color: var(--nile-blue-dark);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .rebound-box {
+      background: linear-gradient(to left, var(--nile-blue-light), #ffffff);
+      border: 1px solid #b6d8e6;
+      border-right: 6px solid var(--nile-blue);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .rebound-box h3 {
+      color: var(--nile-blue-dark);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .governance-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gov-card {
+      background: var(--agri-green-light);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      border: 1px solid #cce3d6;
+    }
+
+    .gov-card h4 {
+      color: var(--agri-green);
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* ==========================================================================
+       7. الدليل العملي والأسئلة الشائعة (Actionable Steps & FAQ)
+       ========================================================================== */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .step-card {
+      background: var(--surface-white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      position: relative;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      background: var(--nile-blue);
+      color: #fff;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .faq-list {
+      max-width: 850px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .faq-item {
+      background: var(--surface-white);
+      border: 1px solid var(--sand-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      width: 100%;
+      text-align: right;
+      background: none;
+      border: none;
+      padding: 1.25rem 1.5rem;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--nile-blue-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .faq-question:hover {
+      background-color: var(--nile-blue-light);
+    }
+
+    .faq-icon {
+      font-size: 1.25rem;
+      transition: transform 0.25s ease;
+    }
+
+    .faq-item.open .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 1.5rem 1.25rem;
+      color: var(--text-muted);
+      border-top: 1px solid #f1f5f9;
+      padding-top: 1rem;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* ==========================================================================
+       8. التذييل (Footer)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--nile-blue-dark);
+      color: rgba(255, 255, 255, 0.85);
+      padding: 3rem 0 2rem;
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-note {
+      font-size: 0.92rem;
+      max-width: 650px;
+      margin: 0 auto 1.5rem;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    .footer-copy {
+      font-size: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      padding-top: 1.25rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* ==========================================================================
+       9. التجاوب مع الشاشات (Responsive Media Queries)
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .hero-grid,
+      .calc-wrapper,
+      .tab-panel.active {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 74px;
+        right: 0;
+        left: 0;
+        background: var(--surface-white);
+        flex-direction: column;
+        padding: 1.25rem;
+        border-bottom: 1px solid var(--sand-border);
+        box-shadow: var(--shadow-md);
+        gap: 1rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .results-grid,
+      .system-specs {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شريط التنقل العلوي -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand-logo">
+        <span class="brand-icon" aria-hidden="true">💧</span>
+        <span>نقطة حياة | مصر</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+      <nav aria-label="التنقل الرئيسي">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#calculator">حاسبة الجدوى</a></li>
+          <li><a href="#systems">نظم الري</a></li>
+          <li><a href="#policy">السياسات والحوكمة</a></li>
+          <li><a href="#guide">دليل المزارع</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- القسم الرئيسي (Hero) -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="hero-title">كل نقطة مياه في مصر تُصنع فارقاً في غذائنا ومستقبلنا</h1>
+          <p class="hero-desc">
+            بوابة تفاعلية مبسطة للمزارع والمستثمر والمواطن لفهم اقتصاديات التحول إلى الري الحديث، وتعظيم العائد من الفدان، ودعم استدامة الموارد المائية في مصر.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">احسب عائد التحول لريّك الآن</a>
+            <a href="#policy" class="btn btn-outline">تعرّف على سياسات المياه</a>
+          </div>
+        </div>
+        <div class="hero-stats" aria-label="مؤشرات الموقف المائي في مصر">
+          <div class="stat-card">
+            <div>
+              <div class="stat-value">55.5 مليار م³</div>
+              <div class="stat-label">حصة مصر السنوية الثابتة من نهر النيل</div>
+            </div>
+            <span aria-hidden="true">🌊</span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-value">~23 مليار م³</div>
+              <div class="stat-label">إعادة استخدام سنوية لمياه الصرف الزراعي والمعالجة</div>
+            </div>
+            <span aria-hidden="true">♻️</span>
+          </div>
+          <div class="stat-card">
+            <div>
+              <div class="stat-value">+75%</div>
+              <div class="stat-label">نسبة استهلاك القطاع الزراعي من إجمالي المياه</div>
+            </div>
+            <span aria-hidden="true">🌾</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- حاسبة الجدوى والعائد على الاستثمار -->
+    <section id="calculator" class="calculator-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">أداة تفاعلية للمزارع والمستثمر</span>
+          <h2 class="section-title">حاسبة الجدوى والعائد على الاستثمار في الري الحديث</h2>
+          <p class="section-subtitle">أدخل بيانات أرضك ومحصولك لمعرفة الوفر المائي والمالي المتوقع وفترة استرداد التكلفة مقارنة بالري بالغمر.</p>
+        </div>
+
+        <div class="calc-wrapper">
+          <form class="calc-form" id="roiForm">
+            <div class="form-group">
+              <label for="areaInput">المساحة المزروعة (بالفدان)</label>
+              <input type="number" id="areaInput" class="form-control" min="0.5" max="5000" step="0.5" value="5" required>
+            </div>
+
+            <div class="form-group">
+              <label for="cropSelect">نوع المحصول الرئيسي</label>
+              <select id="cropSelect" class="form-control">
+                <option value="wheat">القمح (محصول شتوي استراتيجي)</option>
+                <option value="maize">الذرة الشامية (محصول صيفي)</option>
+                <option value="veg">الخضروات (طماطم / بطاطس)</option>
+                <option value="citrus">الموالح والفاكهة</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="currentSystem">النظام الحالي</label>
+              <input type="text" id="currentSystem" class="form-control" value="الري بالغمر التقليدي (كفاءة ~50%)" readonly>
+            </div>
+
+            <div class="form-group">
+              <label for="targetSystem">النظام الحديث المقترح</label>
+              <select id="targetSystem" class="form-control">
+                <option value="drip">الري بالتنقيط (كفاءة ~85-90%)</option>
+                <option value="sprinkler">الري بالرش (كفاءة ~75-80%)</option>
+                <option value="smart">الري الذكي / تحت السطحي (كفاءة ~90-95%)</option>
+              </select>
+            </div>
+          </form>
+
+          <div class="calc-results" aria-live="polite">
+            <div class="results-grid">
+              <div class="result-box">
+                <div class="result-title">المياه الموفرة سنوياً</div>
+                <div class="result-number" id="resWaterSaved">-- م³</div>
+              </div>
+              <div class="result-box green">
+                <div class="result-title">وفر الأسمدة والطاقة</div>
+                <div class="result-number" id="resInputSaved">-- جنيه/سنة</div>
+              </div>
+              <div class="result-box green">
+                <div class="result-title">زيادة الإنتاجية المتوقعة</div>
+                <div class="result-number" id="resYieldInc">--%</div>
+              </div>
+              <div class="result-box gold">
+                <div class="result-title">فترة استرداد رأس المال</div>
+                <div class="result-number" id="resPayback">-- سنة</div>
+              </div>
+            </div>
+
+            <div class="progress-wrapper">
+              <div class="progress-header">
+                <span>نسبة التوفير في استهلاك المياه</span>
+                <span id="resSavePercent">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="waterProgressBar"></div>
+              </div>
+            </div>
+
+            <div class="calc-note" id="resCostNote">
+              التكلفة التقديرية للتأسيس: <strong>-- جنيه</strong>. الأرقام استرشادية وتعتمد على طبيعة التربة وأسعار المستلزمات المحلية.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- مقارنة نظم الري -->
+    <section id="systems">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">اختر النظام الأنسب لأرضك</span>
+          <h2 class="section-title">مقارنة شاملة بين نظم الري في مصر</h2>
+          <p class="section-subtitle">اضغط على كل نظام لاستعراض كفاءته، تكلفته الأولية، ومدى ملاءمته للأراضي القديمة والجديدة.</p>
+        </div>
+
+        <div class="tabs-nav" role="tablist" aria-label="نظم الري">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-tab="flood">الري بالغمر</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="sprinkler">الري بالرش</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="drip">الري بالتنقيط</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-tab="smart">الري الذكي</button>
+        </div>
+
+        <div class="tab-panel active" id="tab-flood" role="tabpanel">
+          <div>
+            <h3>الري بالغمر التقليدي</h3>
+            <p>النظام السائد تاريخياً في أراضي الدلتا والوادي، يعتمد على غمر الحقل بالكامل بالمياه، مما يؤدي إلى فقدان نسبة كبيرة عبر التبخر والتسرب العميق، ويزيد من مشاكل ارتفاع منسوب المياه الأرضية وتملح التربة.</p>
+          </div>
+          <div class="system-specs">
+            <div class="spec-item"><span class="spec-label">كفاءة الري</span><span class="spec-val">45% - 55%</span></div>
+            <div class="spec-item"><span class="spec-label">التكلفة الأولية</span><span class="spec-val">منخفضة جداً</span></div>
+            <div class="spec-item"><span class="spec-label">المحاصيل المناسبة</span><span class="spec-val">الأرز، القصب، البرسيم</span></div>
+            <div class="spec-item"><span class="spec-label">ملاءمة الأراضي</span><span class="spec-val">الأراضي الطينية القديمة</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-sprinkler" role="tabpanel">
+          <div>
+            <h3>الري بالرش (الثابت والمحوري)</h3>
+            <p>يحاكي سقوط الأمطار عبر رشاشات موزعة بانتظام. مثالي للمحاصيل الحقلية الكثيفة التي لا تناسبها شبكات التنقيط، ويقلل من العمالة المطلوبة للري.</p>
+          </div>
+          <div class="system-specs">
+            <div class="spec-item"><span class="spec-label">كفاءة الري</span><span class="spec-val">75% - 82%</span></div>
+            <div class="spec-item"><span class="spec-label">التكلفة الأولية</span><span class="spec-val">متوسطة إلى مرتفعة</span></div>
+            <div class="spec-item"><span class="spec-label">المحاصيل المناسبة</span><span class="spec-val">القمح، الذرة، الأعلاف</span></div>
+            <div class="spec-item"><span class="spec-label">ملاءمة الأراضي</span><span class="spec-val">الأراضي الرملية والجديدة</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-drip" role="tabpanel">
+          <div>
+            <h3>الري بالتنقيط</h3>
+            <p>يوصل المياه والأسمدة الذائبة مباشرة إلى منطقة جذور النبات ببطء وانتظام. يحقق أعلى توفير للمياه والأسمدة، ويمنع نمو الحشائش الضارة بين الصفوف.</p>
+          </div>
+          <div class="system-specs">
+            <div class="spec-item"><span class="spec-label">كفاءة الري</span><span class="spec-val">85% - 90%</span></div>
+            <div class="spec-item"><span class="spec-label">التكلفة الأولية</span><span class="spec-val">متوسطة</span></div>
+            <div class="spec-item"><span class="spec-label">المحاصيل المناسبة</span><span class="spec-val">الخضروات، الموالح، الفاكهة</span></div>
+            <div class="spec-item"><span class="spec-label">ملاءمة الأراضي</span><span class="spec-val">القديمة والجديدة</span></div>
+          </div>
+        </div>
+
+        <div class="tab-panel" id="tab-smart" role="tabpanel">
+          <div>
+            <h3>الري الذكي وتحت السطحي</h3>
+            <p>يعتمد على حساسات رطوبة التربة ومحطات الأرصاد المصغرة لتحديد توقيت وكمية الري آلياً، مما يمنع الإجهاد المائي للنبات ويحقق أقصى إنتاجية بأقل استهلاك.</p>
+          </div>
+          <div class="system-specs">
+            <div class="spec-item"><span class="spec-label">كفاءة الري</span><span class="spec-val">90% - 95%</span></div>
+            <div class="spec-item"><span class="spec-label">التكلفة الأولية</span><span class="spec-val">مرتفعة</span></div>
+            <div class="spec-item"><span class="spec-label">المحاصيل المناسبة</span><span class="spec-val">البساتين، المحاصيل التصديرية</span></div>
+            <div class="spec-item"><span class="spec-label">ملاءمة الأراضي</span><span class="spec-val">المزارع الحديثة والمستثمرين</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- سياسات المياه والحوكمة -->
+    <section id="policy" class="policy-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">الاستراتيجية القومية للمياه</span>
+          <h2 class="section-title">سياسات المياه والحوكمة في مصر</h2>
+          <p class="section-subtitle">إدارة المياه ليست مجرد تقنية في الحقل، بل منظومة متكاملة من التشريعات والوعي والحوكمة الرشيدة.</p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">💧</span>
+            <h3>ترشيد الاستخدام</h3>
+            <p>تأهيل الترع، وتطوير المساقي، والتوسع في التحول إلى نظم الري الحديث لتقليل الفواقد.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">🌱</span>
+            <h3>تنمية الموارد</h3>
+            <p>التوسع في محطات تحلية مياه البحر، وإعادة استخدام مياه الصرف الزراعي المعالجة بأمان.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">🛡️</span>
+            <h3>تحسين الجودة</h3>
+            <p>حماية المجاري المائية من التلوث وتطوير شبكات الصرف الصحي والزراعي.</p>
+          </article>
+          <article class="pillar-card">
+            <span class="pillar-icon" aria-hidden="true">⚖️</span>
+            <h3>تهيئة البيئة والتشريعات</h3>
+            <p>تطبيق قانون الموارد المائية والري لتنظيم حفر الآبار ومنع التعديات وتفعيل المشاركة المجتمعية.</p>
+          </article>
+        </div>
+
+        <div class="rebound-box">
+          <h3>⚠️ ما هو "أثر الارتداد المائي" (Rebound Effect) وكيف نتجنبه؟</h3>
+          <p>
+            عندما يوفّر المزارع 40% من المياه باستخدام الري بالتنقيط، قد يميل إلى استغلال هذا الوفر في زراعة مساحة إضافية أو التحول لمحاصيل أكثر استهلاكاً للمياه، مما يؤدي إلى بقاء إجمالي السحب من الترعة أو الخزان الجوفي كما هو أو زيادته!
+            <strong>الحل:</strong> ربط دعم التحول للري الحديث بـ <em>حوكمة الحصص المائية</em> على مستوى الترعة، ومراقبة السحب الجوفي بالعدادات الذكية، لضمان أن الوفر الحقلي يتحول إلى وفر حقيقي في الميزان المائي للدولة.
+          </p>
+        </div>
+
+        <div class="governance-grid">
+          <div class="gov-card">
+            <h4>🤝 روابط مستخدمي المياه</h4>
+            <p>تمكين المزارعين على مستوى المسقى والترعة من إدارة توزيع المياه، وحل النزاعات، وصيانة الشبكات بشكل تشاركي وعادل.</p>
+          </div>
+          <div class="gov-card">
+            <h4>📡 الرقمنة والتحول الذكي</h4>
+            <p>استخدام صور الأقمار الصناعية والعدادات الرقمية لمتابعة التركيب المحصولي الفعلي وتقدير الاحتياجات المائية بدقة.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- دليل عملي وأسئلة شائعة -->
+    <section id="guide">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">خطوات عملية</span>
+          <h2 class="section-title">دليل المزارع للتحول والأسئلة الشائعة</h2>
+          <p class="section-subtitle">أربع خطوات واضحة للبدء في تطوير نظام الري بأرضك، مع إجابات لأكثر المخاوف شيوعاً.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h4>فحص التربة والمياه</h4>
+            <p>تحليل ملوحة التربة ومصدر المياه لتحديد نوع الفلاتر والنقاطات المناسبة.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h4>التصميم الهندسي</h4>
+            <p>الاستعانة بمهندس ري معتمد لتصميم الشبكة بما يضمن تساوي ضغط المياه في كل الحقل.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h4>التمويل والتنفيذ</h4>
+            <p>الاستفادة من مبادرات التمويل الزراعي الميسر أو الجمعيات الزراعية لتقسيط التكلفة.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h4>التشغيل والصيانة</h4>
+            <p>تنظيف الفلاتر دورياً وغسل الخطوط لمنع الانسداد وضمان استمرار الكفاءة لسنوات.</p>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>هل تكلفة التحول للري الحديث مرتفعة على المزارع الصغير؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              التكلفة الأولية تُسترد عادةً خلال سنة إلى سنتين بفضل التوفير الكبير في الأسمدة، والوقود، والعمالة، بالإضافة إلى زيادة الإنتاجية بنسبة 15% إلى 30%. كما تتوفر برامج تمويل ميسرة بالتعاون مع البنوك والجمعيات الزراعية.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>هل يسبب الري بالتنقيط زيادة ملوحة التربة في الأراضي القديمة؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              لا، إذا تم إدارته بشكل سليم. بل على العكس، يمنع الري بالتنقيط ارتفاع منسوب الماء الأرضي المسبب للتملح. ويُنصح بإجراء "رية غسيل" دورية وفق إرشادات وزارة الزراعة لطرد الأملاح المتراكمة على حواف منطقة الجذور.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" aria-expanded="false">
+              <span>كيف أضمن عدم انسداد النقاطات؟</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-answer">
+              الالتزام بتركيب وحدة فلاتر (رملي وشبكي) تتناسب مع جودة المياه، وغسلها بانتظام، مع حقن الأحماض المخففة الموصى بها في نهاية الموسم لإذابة أي ترسبات كلسية.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-brand">نقطة حياة | بوابة الري الحديث وسياسات المياه في مصر</div>
+      <p class="footer-note">
+        منصة توعوية وتفاعلية تهدف إلى نشر ثقافة ترشيد المياه وتعظيم العائد الاقتصادي للمزارع المصري.
+      </p>
+      <div class="footer-copy">
+        © 2026 جميع الحقوق محفوظة — بيانات الحاسبة استرشادية لأغراض التخطيط الأولي.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. القائمة المتجاوبة للهواتف
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', isOpen);
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      // 2. حاسبة الجدوى والعائد على الاستثمار (ROI)
+      const areaInput = document.getElementById('areaInput');
+      const cropSelect = document.getElementById('cropSelect');
+      const targetSystem = document.getElementById('targetSystem');
+
+      const resWaterSaved = document.getElementById('resWaterSaved');
+      const resInputSaved = document.getElementById('resInputSaved');
+      const resYieldInc = document.getElementById('resYieldInc');
+      const resPayback = document.getElementById('resPayback');
+      const resSavePercent = document.getElementById('resSavePercent');
+      const waterProgressBar = document.getElementById('waterProgressBar');
+      const resCostNote = document.getElementById('resCostNote');
+
+      // بيانات تقديرية مبنية على متوسطات الاستهلاك المائي وتكاليف الري في مصر
+      const cropData = {
+        wheat:  { waterFlood: 2200, annualInputCost: 9000,  baseRevenue: 32000 },
+        maize:  { waterFlood: 3000, annualInputCost: 11000, baseRevenue: 35000 },
+        veg:    { waterFlood: 3500, annualInputCost: 18000, baseRevenue: 65000 },
+        citrus: { waterFlood: 4500, annualInputCost: 16000, baseRevenue: 75000 }
+      };
+
+      const systemData = {
+        drip:      { waterSavePct: 0.40, inputSavePct: 0.30, yieldIncPct: 0.22, costPerFeddan: 18000 },
+        sprinkler: { waterSavePct: 0.30, inputSavePct: 0.22, yieldIncPct: 0.15, costPerFeddan: 22000 },
+        smart:     { waterSavePct: 0.48, inputSavePct: 0.35, yieldIncPct: 0.28, costPerFeddan: 28000 }
+      };
+
+      function calculateROI() {
+        const area = Math.max(0.5, parseFloat(areaInput.value) || 1);
+        const crop = cropData[cropSelect.value];
+        const sys = systemData[targetSystem.value];
+
+        const waterSavedTotal = Math.round(area * crop.waterFlood * sys.waterSavePct);
+        const inputSavedTotal = Math.round(area * crop.annualInputCost * sys.inputSavePct);
+        const extraRevenue = Math.round(area * crop.baseRevenue * sys.yieldIncPct);
+        const totalAnnualBenefit = inputSavedTotal + extraRevenue;
+        const totalCapEx = Math.round(area * sys.costPerFeddan);
+        const paybackYears = (totalCapEx / totalAnnualBenefit).toFixed(1);
+        const savePctDisplay = Math.round(sys.waterSavePct * 100);
+
+        resWaterSaved.textContent = waterSavedTotal.toLocaleString('ar-EG') + ' م³';
+        resInputSaved.textContent = inputSavedTotal.toLocaleString('ar-EG') + ' جنيه/سنة';
+        resYieldInc.textContent = '+' + Math.round(sys.yieldIncPct * 100) + '%';
+        resPayback.textContent = paybackYears + ' سنة';
+        resSavePercent.textContent = savePctDisplay + '%';
+        waterProgressBar.style.width = savePctDisplay + '%';
+        resCostNote.innerHTML = `التكلفة التقديرية للتأسيس: <strong>${totalCapEx.toLocaleString('ar-EG')} جنيه</strong>. الأرقام استرشادية وتعتمد على طبيعة التربة وأسعار المستلزمات المحلية.`;
+      }
+
+      [areaInput, cropSelect, targetSystem].forEach(el => {
+        el.addEventListener('input', calculateROI);
+        el.addEventListener('change', calculateROI);
+      });
+      calculateROI();
+
+      // 3. تبويبات مقارنة نظم الري
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+
+          tabBtns.forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          tabPanels.forEach(p => p.classList.remove('active'));
+
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+          document.getElementById('tab-' + target).classList.add('active');
+        });
+      });
+
+      // 4. الأسئلة الشائعة (Accordion)
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        const btn = item.querySelector('.faq-question');
+        btn.addEventListener('click', () => {
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
